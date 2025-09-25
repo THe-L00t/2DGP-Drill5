@@ -1,6 +1,6 @@
 from pico2d import * 
 
-open_canvas()
+open_canvas(1000,1000)
 
 s_idle = load_image('IDLE.png')
 s_run = load_image('RUN.png')
@@ -59,11 +59,15 @@ def animation():
         dir = [0,0]
 
 while running:
-    background.draw(300,400,1280,1024)
+    background.draw(500,500,1280,1024)
     handle_events()
     animation()
     update_canvas()
     x, y = x+dir[0]*3,y+dir[1]*3
+    if(x <0 or x>1000):
+        x = x - dir[0]*3
+    if(y <0 or y>1000):
+        y = y - dir[1]*3
     delay(0.016)
 
 close_canvas()
